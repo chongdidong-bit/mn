@@ -1,0 +1,175 @@
+<title>Movie Night Gutschein</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bevan&family=DM+Sans:wght@400;500&family=DM+Mono:wght@500&display=swap">
+<style>
+  /* Layout: eine hochformatige Blockhaus-Stube mit Kamin. Der Gutschein läuft als Titelbild auf dem Fernseher über dem Feuer, darunter nur ein kurzer Text ohne Karte. */
+  :root {
+    --bg: #140b07;
+    --text: #f1e2c4;
+    --muted: #b69a6c;
+    --amber: #f1b948;
+    --font-display: "Bevan", "Rockwell", Georgia, serif;
+    --font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: "DM Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    color-scheme: dark;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.5;
+    min-height: 100vh;
+    padding-block: 1.25rem 2rem;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    display: flex;
+    justify-content: center;
+  }
+
+  .wrap { width: 100%; max-width: 460px; min-width: 0; }
+
+  .scene {
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    line-height: 0;
+  }
+  .scene svg { display: block; width: 100%; height: auto; max-width: 100%; }
+
+  .tv-kicker { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.32em; fill: var(--amber); }
+  .tv-title { font-family: var(--font-display); font-size: 50px; fill: #fff3d6; }
+  .tv-sub { font-family: var(--font-body); font-size: 13px; fill: #cdbb98; }
+
+  .caption { text-align: center; padding: 1.5rem 0.5rem 0; }
+  .lead { margin: 0 0 0.75rem; font-size: 1.0625rem; text-wrap: balance; }
+  .fine { margin: 0; font-size: 0.8125rem; color: var(--muted); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .flame {
+      transform-box: fill-box;
+      transform-origin: 50% 100%;
+      animation: flick 1.7s ease-in-out infinite alternate;
+    }
+    .flame.b { animation-duration: 1.3s; animation-delay: -0.4s; }
+    .flame.c { animation-duration: 1.9s; animation-delay: -0.9s; }
+    .flame.d { animation-duration: 1.1s; animation-delay: -0.2s; }
+    .glow { animation: pulse 2.6s ease-in-out infinite alternate; }
+    .bulb { animation: pulse 2.2s ease-in-out infinite alternate; }
+    .bulb:nth-child(2n) { animation-delay: -0.8s; }
+    .bulb:nth-child(3n) { animation-delay: -1.5s; }
+    @keyframes flick {
+      from { transform: scale(1, 1) skewX(-1.5deg); }
+      to { transform: scale(0.94, 1.1) skewX(2deg); }
+    }
+    @keyframes pulse { from { opacity: 0.7; } to { opacity: 1; } }
+  }
+</style>
+
+<div class="wrap">
+  <div class="scene">
+    <svg viewBox="0 0 400 700" role="img" aria-label="Gemütliche Stube in einem Blockhaus. Über dem knisternden Kamin läuft auf dem Fernseher der Titel Movie Night, Gutschein für einen Filmabend nur für dich.">
+      <defs>
+        <pattern id="logs" width="400" height="100" patternUnits="userSpaceOnUse">
+          <rect width="400" height="100" fill="#2a170d"/>
+          <rect x="-10" y="1" width="420" height="48" rx="24" fill="#5a3721"/>
+          <rect x="-10" y="9" width="420" height="5" rx="2.5" fill="#ffffff" opacity="0.07"/>
+          <rect x="-10" y="51" width="420" height="48" rx="24" fill="#4a2c1a"/>
+          <rect x="-10" y="59" width="420" height="5" rx="2.5" fill="#ffffff" opacity="0.06"/>
+        </pattern>
+        <pattern id="stones" width="100" height="64" patternUnits="userSpaceOnUse">
+          <rect width="100" height="64" fill="#6a584b"/>
+          <path d="M0 0H100M0 32H100M50 0V32M0 32V64M100 32V64" stroke="#3b2e26" stroke-width="3" fill="none"/>
+        </pattern>
+        <linearGradient id="warm" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ff8a2a" stop-opacity="0"/>
+          <stop offset="1" stop-color="#ff8a2a" stop-opacity="0.32"/>
+        </linearGradient>
+        <linearGradient id="flame" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0" stop-color="#ffd666"/>
+          <stop offset="0.5" stop-color="#ff9a2e"/>
+          <stop offset="1" stop-color="#e2491b"/>
+        </linearGradient>
+        <radialGradient id="spill" cx="200" cy="580" r="340" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#ff9a3c" stop-opacity="0.5"/>
+          <stop offset="1" stop-color="#ff9a3c" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="inner" cx="200" cy="630" r="110" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#ff8a2a" stop-opacity="0.85"/>
+          <stop offset="1" stop-color="#ff8a2a" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="screen" cx="200" cy="243" r="140" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#1f2b52"/>
+          <stop offset="1" stop-color="#090c1a"/>
+        </radialGradient>
+        <radialGradient id="bulbglow">
+          <stop offset="0" stop-color="#ffd37a" stop-opacity="0.55"/>
+          <stop offset="1" stop-color="#ffd37a" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+
+      <!-- Blockwand, Boden, Teppich -->
+      <rect width="400" height="700" fill="url(#logs)"/>
+      <rect y="640" width="400" height="60" fill="#1c0f08"/>
+      <rect x="56" y="656" width="288" height="34" rx="5" fill="#6e2f1e"/>
+      <path d="M56 664H344M56 682H344" stroke="#e0b86a" stroke-width="2" opacity="0.7"/>
+
+      <!-- Lichtschein des Feuers -->
+      <rect class="glow" width="400" height="700" fill="url(#spill)"/>
+
+      <!-- Kamin aus Feldstein -->
+      <rect x="60" y="0" width="280" height="632" fill="url(#stones)"/>
+      <rect x="60" y="0" width="280" height="632" fill="url(#warm)"/>
+      <rect x="36" y="412" width="328" height="18" rx="3" fill="#8a5a34"/>
+      <rect x="36" y="412" width="328" height="4" rx="2" fill="#ffffff" opacity="0.12"/>
+      <rect x="44" y="628" width="312" height="18" rx="3" fill="#4a3b32"/>
+
+      <!-- Lichterkette -->
+      <path d="M0 16 C80 56 120 56 200 20 C280 56 320 56 400 16" stroke="#2a170d" stroke-width="2" fill="none"/>
+      <g>
+        <g class="bulb"><circle cx="54" cy="39" r="12" fill="url(#bulbglow)"/><circle cx="54" cy="39" r="4" fill="#ffd37a"/></g>
+        <g class="bulb"><circle cx="100" cy="46" r="12" fill="url(#bulbglow)"/><circle cx="100" cy="46" r="4" fill="#ffd37a"/></g>
+        <g class="bulb"><circle cx="146" cy="40" r="12" fill="url(#bulbglow)"/><circle cx="146" cy="40" r="4" fill="#ffd37a"/></g>
+        <g class="bulb"><circle cx="200" cy="20" r="12" fill="url(#bulbglow)"/><circle cx="200" cy="20" r="4" fill="#ffd37a"/></g>
+        <g class="bulb"><circle cx="254" cy="39" r="12" fill="url(#bulbglow)"/><circle cx="254" cy="39" r="4" fill="#ffd37a"/></g>
+        <g class="bulb"><circle cx="300" cy="46" r="12" fill="url(#bulbglow)"/><circle cx="300" cy="46" r="4" fill="#ffd37a"/></g>
+        <g class="bulb"><circle cx="346" cy="40" r="12" fill="url(#bulbglow)"/><circle cx="346" cy="40" r="4" fill="#ffd37a"/></g>
+      </g>
+
+      <!-- Fernseher mit dem Gutschein als Titelbild -->
+      <rect x="70" y="140" width="260" height="206" rx="6" fill="#1a110c" stroke="#8a5a34" stroke-width="5"/>
+      <rect x="80" y="150" width="240" height="186" fill="url(#screen)"/>
+      <text class="tv-kicker" x="200" y="186" text-anchor="middle">GUTSCHEIN</text>
+      <text class="tv-title" x="200" y="241" text-anchor="middle">MOVIE</text>
+      <text class="tv-title" x="200" y="293" text-anchor="middle">NIGHT</text>
+      <text class="tv-sub" x="200" y="322" text-anchor="middle">Ein Filmabend nur für dich</text>
+
+      <!-- Kerze und Becher auf dem Kaminsims -->
+      <rect x="84" y="384" width="10" height="28" rx="2" fill="#efe3c2"/>
+      <ellipse class="flame d" cx="89" cy="377" rx="4" ry="7" fill="#ffb347"/>
+      <rect x="262" y="388" width="26" height="24" rx="4" fill="#c4562e"/>
+      <path d="M288 393 q11 0 11 9 q0 8 -11 8" stroke="#c4562e" stroke-width="4" fill="none"/>
+      <rect x="306" y="392" width="24" height="20" rx="4" fill="#d9c7a0"/>
+
+      <!-- Feuerstelle -->
+      <path d="M120 630 V520 Q120 470 200 470 Q280 470 280 520 V630 Z" fill="#0d0605"/>
+      <circle class="glow" cx="200" cy="630" r="110" fill="url(#inner)"/>
+      <g transform="translate(200 630) scale(1.55) translate(-320 -268)">
+        <path class="flame b" d="M290 268 C280 256 286 240 298 234 C298 244 304 248 306 252 C310 260 308 264 306 268 Z" fill="url(#flame)"/>
+        <path class="flame c" d="M350 268 C360 258 356 244 346 236 C344 246 340 252 338 256 C334 262 336 264 338 268 Z" fill="url(#flame)"/>
+        <path class="flame" d="M320 268 C296 264 292 240 308 222 C310 234 318 236 318 226 C318 210 326 202 330 190 C344 212 352 240 338 268 Z" fill="url(#flame)"/>
+        <path class="flame d" d="M320 268 C308 262 308 248 318 238 C324 250 332 256 328 268 Z" fill="#fff0a8" opacity="0.9"/>
+        <rect x="284" y="258" width="72" height="12" rx="6" fill="#3a2214"/>
+        <rect x="292" y="252" width="56" height="10" rx="5" fill="#2e1a0f" transform="rotate(-8 320 257)"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="caption">
+    <p class="lead">Du suchst den Film aus, ich kümmere mich um Snacks und Getränke.</p>
+    <p class="fine">Gültig bis 31.12.2027 · Einmal einlösbar · Zum Einlösen einfach melden</p>
+  </div>
+</div>
